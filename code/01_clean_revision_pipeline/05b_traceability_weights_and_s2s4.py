@@ -149,7 +149,7 @@ for sname, w in schemes:
         "MARCO_score": f"{sc[4]:.4f}", "MARCO_rank": ranks["MARCO"],
         "rank1_gene": genes[order[0]],
         "margin_rank1_vs_rank2": f"{sc[order[0]] - sc[order[1]]:.4f}",
-        "note": "基于表1展示的舍入分项值计算，与原未舍入精确分项合成值存在≤0.001舍入差异（不影响排序）" if sname.startswith("预设权重") else "",
+        "note": "基于表1展示的舍入分项值计算，与原未舍入精确分项合成值存在≤0.002舍入差异（不影响排序）" if sname.startswith("预设权重") else "",
     })
 
 # Monte Carlo Dirichlet sensitivity (seed=42)

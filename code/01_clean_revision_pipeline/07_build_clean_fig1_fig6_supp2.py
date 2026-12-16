@@ -256,13 +256,16 @@ axB.text(0.04, 0.08,
 clean(axB)
 mark_panel(axB, "B")
 
-# Panel C: Top 12 GPNMB-TME Spearman correlations (pure 353)
-axC = fig.add_axes([0.715, 0.14, 0.245, 0.31])
+# Panel C: Top 12 GPNMB-TME Spearman correlations (pure 353) with algorithm tags matching Panel A & Fig 1 note
+axC = fig.add_axes([0.740, 0.14, 0.220, 0.31])
 dd = cor.head(12).iloc[::-1]
 axC.barh(range(12), dd["rho"],
          color=[HIGH if s.startswith("MCP_Monocytic") else LOW for s in dd["feature"]],
          height=0.57)
-axC.set_yticks(range(12), [human_feature(s) for s in dd["feature"]], fontsize=5.7)
+axC.set_yticks(range(12), [
+    human_feature(s) + " [" + ("MCP" if s.startswith("MCP_") else "QTS" if s.startswith("QTS_") else "EPIC" if s.startswith("EPIC_") else "EST") + "]"
+    for s in dd["feature"]
+], fontsize=5.3)
 axC.set_xlim(0.0, 0.8)
 axC.set_xticks([0.0, 0.4, 0.8], ["0", "0.4", "0.8"])
 axC.set_xlabel("Spearman ρ", fontsize=6.6)
@@ -405,7 +408,7 @@ def paired_plot(ax, dd, ss, n_exp):
     ax.set_ylim(lo, hi + 0.28 * (hi - lo))
     ax.axhline(0, color=INK, lw=0.65, ls="--")
     ax.set_xticks(range(5), genes, rotation=35, ha="right")
-    ax.set_ylabel("样本内平均表达量差\n（高组－低组，对数尺度）", fontsize=6.4)
+    ax.set_ylabel("样本内平均表达量差\n（高组－低组，对数尺度）", fontsize=6.4, labelpad=5)
     clean(ax)
 
 e = fig.add_axes([0.11, 0.085, 0.35, 0.18])

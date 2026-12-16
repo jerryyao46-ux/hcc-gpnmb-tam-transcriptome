@@ -38,7 +38,7 @@ cjk_name = font_manager.FontProperties(fname=cjk_path).get_name()
 symbol_font = font_manager.FontProperties(fname=sym_path)
 
 plt.rcParams.update({
-    "font.family": ["Arial", cjk_name, "DejaVu Sans"],
+    "font.family": ["Arial", cjk_name, symbol_font.get_name(), "DejaVu Sans"],
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
     "svg.fonttype": "path",
@@ -120,7 +120,7 @@ arrow(axA, mx, 0.255, ex - ew / 2 - 0.008, 0.255, color="#9A6B70", lw=0.8)
 
 # Step 4 (Final Unified Pure HCC Cohort)
 draw_box(axA, mx, 0.092, mw, 0.145,
-         "纯 HCC TCGA-LIHC 统一主分析队列（n = 353，死亡 129 例）\n统一用于图 1（TME Cox / KM / 相关）、临床基线表、\nbulk 生存敏感性（329 例分期完整）与图 6C/D（TIDE 主分析）",
+         "纯 HCC TCGA-LIHC 统一主分析队列（n = 353，死亡 129 例）\n统一用于图 1（TME Cox / KM / 相关）、临床基线表、\nbulk 生存敏感性（329 例分期完整）与图 6Ⓒ/Ⓓ（TIDE 主分析）",
          fc=FINAL_BG, ec=HIGH, lw=1.25, fs=6.3, bold=True, color=INK)
 
 # Footnote box on bottom right explaining GSE14520
